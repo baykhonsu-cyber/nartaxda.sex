@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Bütün yazılar yalnız serverdən (Admin SDK qaydaları keçir). Müştəri heç nə yaza bilməz:
+    // beləcə reytinq, xal və oyun nəticələrini saxtalaşdırmaq mümkün deyil.
+    match /users/{uid} {
+      allow read: if request.auth != null;
+      allow write: if false;
+      match /blocks/{b} {
+        allow read: if request.auth != null && request.auth.uid == uid;
+        allow write: if false;
+      }
+    }
+    match /games/{id} {
+      allow read: if request.auth != null
+        && (resource.data.winnerUid == request.auth.uid || resource.data.loserUid == request.auth.uid);
+      allow write: if false;
+    }
+    match /reports/{id} {
+      allow read, write: if false;
+    }
+  }
+}

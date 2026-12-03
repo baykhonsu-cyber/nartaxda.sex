@@ -1,0 +1,17 @@
+{
+  "name": "nerdax-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NƏRDAX – Uzun nərd oyun serveri",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "DEV_AUTH=1 node server/index.js",
+    "test": "node test.js && node ai_test.js && node server/test_hub.js && node server/test_voice.js && node server/test_friends.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "firebase-admin": "^12.0.0",
+    "ws": "^8.16.0"
+  }
+}
